@@ -163,6 +163,11 @@ void bgp_capability_vty_out(struct vty *vty, struct peer *peer, bool use_json,
 							       "capabilityErrorMultiProtocolAfi",
 							       "BGP-LS");
 					break;
+				case AFI_CRYPTO_ROUTES:
+					json_object_string_add(json_cap,
+							       "capabilityErrorMultiProtocolAfi",
+							       "Crypto-Routes");
+					break;
 				case AFI_UNSPEC:
 				case AFI_MAX:
 					json_object_int_add(
@@ -219,6 +224,11 @@ void bgp_capability_vty_out(struct vty *vty, struct peer *peer, bool use_json,
 							       "capabilityErrorMultiProtocolSafi",
 							       "BGP-LS");
 					break;
+				case SAFI_CRYPTO_ROUTES:
+					json_object_string_add(json_cap,
+							       "capabilityErrorMultiProtocolSafi",
+							       "Crypto-Routes");
+					break;
 				case SAFI_UNREACH:
 					json_object_string_add(json_cap,
 							       "capabilityErrorMultiProtocolSafi",
@@ -247,6 +257,9 @@ void bgp_capability_vty_out(struct vty *vty, struct peer *peer, bool use_json,
 					break;
 				case AFI_BGP_LS:
 					vty_out(vty, "AFI BGP-LS, ");
+					break;
+				case AFI_CRYPTO_ROUTES:
+					vty_out(vty, "AFI Crypto-Routes, ");
 					break;
 				case AFI_UNSPEC:
 				case AFI_MAX:
@@ -278,6 +291,9 @@ void bgp_capability_vty_out(struct vty *vty, struct peer *peer, bool use_json,
 					break;
 				case SAFI_BGP_LS:
 					vty_out(vty, "SAFI BGP-LS");
+					break;
+				case SAFI_CRYPTO_ROUTES:
+					vty_out(vty, "SAFI Crypto-Routes");
 					break;
 				case SAFI_UNREACH:
 					vty_out(vty, "SAFI Unreachability");
@@ -1585,7 +1601,8 @@ int bgp_open_option_parse(struct peer_connection *connection, uint16_t length, i
 		    && !peer->afc_nego[AFI_IP6][SAFI_ENCAP]
 		    && !peer->afc_nego[AFI_IP6][SAFI_FLOWSPEC]
 		    && !peer->afc_nego[AFI_L2VPN][SAFI_EVPN]
-		    && !peer->afc_nego[AFI_BGP_LS][SAFI_BGP_LS]) {
+		    && !peer->afc_nego[AFI_BGP_LS][SAFI_BGP_LS]
+		    && !peer->afc_nego[AFI_CRYPTO_ROUTES][SAFI_CRYPTO_ROUTES]) {
 			flog_err(EC_BGP_PKT_OPEN,
 				 "%s [Error] Configured AFI/SAFIs do not overlap with received MP capabilities",
 				 peer->host);

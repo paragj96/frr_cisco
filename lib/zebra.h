@@ -167,8 +167,9 @@ typedef enum {
 	AFI_IP = 1,
 	AFI_IP6 = 2,
 	AFI_L2VPN = 3,
-	AFI_BGP_LS = 4, /* BGP-LS (RFC 9552) */
-	AFI_MAX = 5
+	AFI_BGP_LS = 4,            /* BGP-LS (RFC 9552) */
+	AFI_CRYPTO_ROUTES = 5,     /* Application-specific: crypto route family */
+	AFI_MAX = 6
 } afi_t;
 
 #define IS_VALID_AFI(a) ((a) > AFI_UNSPEC && (a) < AFI_MAX)
@@ -190,9 +191,10 @@ typedef enum {
 	SAFI_LABELED_UNICAST = 6,
 	/* Maps to IANA_SAFI_FLOWSPEC - Flowspec per RFC 8955 */
 	SAFI_FLOWSPEC = 7,
-	SAFI_BGP_LS = 8, /* BGP-LS (RFC 9552) */
+	SAFI_BGP_LS = 8,                /* BGP-LS (RFC 9552) */
 	SAFI_UNREACH = 9,
-	SAFI_MAX = 10
+	SAFI_CRYPTO_ROUTES = 10,        /* Application-specific: crypto route family */
+	SAFI_MAX = 11
 } safi_t;
 
 #define FOREACH_AFI_SAFI(afi, safi)                                            \
@@ -202,8 +204,8 @@ typedef enum {
 /*
  * Iterate the SAFIs that participate in Non-Stop Forwarding (Graceful
  * Restart): UNICAST, MULTICAST, MPLS_VPN, ENCAP and EVPN (SAFI 1-5),
- * plus UNREACH. LABELED_UNICAST, FLOWSPEC and BGP_LS are skipped as
- * they have no GR semantics.
+ * plus UNREACH. LABELED_UNICAST, FLOWSPEC, BGP_LS, and CRYPTO_ROUTES
+ * are skipped as they have no GR semantics or are application-specific.
  */
 #define FOREACH_AFI_SAFI_NSF(afi, safi)                                        \
 	for (afi = AFI_IP; afi < AFI_MAX; afi++)                               \

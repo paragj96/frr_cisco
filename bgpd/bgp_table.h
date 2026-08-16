@@ -18,6 +18,9 @@
 /* Typesafe hash for bgp_path_info lookup */
 PREDECL_HASH(bgp_pi_hash);
 
+/* Forward declarations */
+struct bgp_crypto_nlri;
+
 struct bgp_table {
 	/* table belongs to this instance */
 	struct bgp *bgp;
@@ -95,6 +98,8 @@ struct bgp_dest {
 	mpls_label_t local_label;
 
 	struct bgp_ls_nlri *ls_nlri;
+
+	struct bgp_crypto_nlri *crypto_nlri;
 
 	struct bgp_attr_srv6_l3service *srv6_unicast;
 
